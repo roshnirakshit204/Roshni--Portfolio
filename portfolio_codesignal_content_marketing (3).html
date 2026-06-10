@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roshni Rakshit — Content Marketing Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0D0D0D;
+  --yellow: #F5D547;
+  --white: #F0EEE9;
+  --cyan: #00E6E6;
+  --cyan-pale: rgba(0,230,230,0.1);
+  --slate: #9A9A9A;
+  --rule: #2A2A2A;
+  --rule-mid: #3A3A3A;
+  --purple: #7B2FBE;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+/* MASTHEAD */
+.masthead {
+  padding: 64px 0 0;
+  opacity: 0;
+  animation: fadeIn 0.6s 0.1s ease forwards;
+}
+
+.masthead-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.masthead-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule-mid);
+}
+
+.masthead-link {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.masthead-link:hover { color: var(--cyan); }
+
+.masthead h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(44px, 8vw, 72px);
+  font-weight: 400;
+  line-height: 1.0;
+  color: var(--yellow);
+  margin-bottom: 6px;
+  letter-spacing: -1px;
+  font-style: normal;
+}
+
+.masthead-role {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  font-style: normal;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+
+.masthead-bio {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--white);
+  max-width: 600px;
+  margin-bottom: 32px;
+}
+
+.masthead-bio strong {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+/* TAGS */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 56px;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 5px 13px;
+  border: 1px solid var(--rule-mid);
+  color: var(--slate);
+  border-radius: 2px;
+}
+
+.tag.key {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-pale);
+}
+
+/* SECTIONS */
+.section {
+  padding: 48px 0;
+  border-top: 1px solid var(--rule);
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.section:nth-of-type(1) { animation-delay: 0.2s; }
+.section:nth-of-type(2) { animation-delay: 0.3s; }
+.section:nth-of-type(3) { animation-delay: 0.4s; }
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--yellow);
+  margin-bottom: 32px;
+}
+
+/* EXHIBIT A */
+.article {
+  padding: 32px 0;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+
+.article:last-child { border-bottom: 1px solid var(--rule); }
+
+.proof-stamp {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--cyan);
+  border: 1.5px solid var(--cyan);
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 14px;
+  transform: rotate(-1deg);
+  display: inline-block;
+  opacity: 0.85;
+}
+
+.article-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 10px;
+}
+
+.article-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--yellow);
+}
+
+.article-read {
+  flex-shrink: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--bg);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid var(--cyan);
+  background: var(--cyan);
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.article-read:hover {
+  background: transparent;
+  color: var(--cyan);
+}
+
+.article-pub {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--rule-mid);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.article-skill-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.article-why { font-size: 14px; line-height: 1.75; color: var(--white); }
+.article-why strong { color: var(--cyan); font-weight: 500; }
+
+/* EXHIBIT B */
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.social-cell {
+  background: linear-gradient(135deg, #F7C948 0%, #F5A623 60%, #E8732A 100%);
+  padding: 24px;
+  transition: filter 0.2s;
+}
+
+.social-cell:hover { filter: brightness(1.07); }
+
+.sc-platform {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--purple);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sc-handle {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: #111;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.sc-desc { font-size: 13px; color: var(--purple); line-height: 1.6; margin-bottom: 14px; }
+
+.sc-link {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(0,0,0,0.3);
+  padding-bottom: 1px;
+  transition: border-color 0.2s;
+}
+
+.sc-link:hover { border-color: #111; }
+
+/* EXHIBIT C */
+.skills-list { display: flex; flex-direction: column; }
+
+.skill-row {
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.skill-row:last-child { border-bottom: 1px solid var(--rule); }
+
+.skill-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--rule-mid);
+  margin-bottom: 6px;
+}
+
+.skill-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  padding-top: 3px;
+}
+
+.skill-desc { font-size: 14px; color: var(--white); line-height: 1.75; }
+.skill-desc strong { color: var(--cyan); font-weight: 500; }
+
+/* CTA */
+.cta {
+  padding: 48px 0 72px;
+  border-top: 2px solid var(--rule-mid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeIn 0.6s 0.5s ease forwards;
+}
+
+.cta-overline {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.cta-headline {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--yellow);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.cta-sub { font-size: 14px; color: var(--white); }
+
+.cta-btn {
+  display: inline-block;
+  padding: 16px 32px;
+  background: var(--cyan);
+  color: var(--bg);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, outline 0.2s;
+  white-space: nowrap;
+}
+
+.cta-btn:hover {
+  background: transparent;
+  color: var(--cyan);
+  outline: 1px solid var(--cyan);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; opacity: 1 !important; }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 0 20px; }
+  .masthead h1 { font-size: 42px; }
+  .social-grid { grid-template-columns: 1fr; }
+  .article-top { flex-direction: column; gap: 12px; }
+  .cta { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .skill-row { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-meta">
+      <div class="masthead-rule"></div>
+
+    </div>
+    <h1>Roshni Rakshit</h1>
+    <div class="masthead-role">Content Marketing Manager</div>
+    <p class="masthead-bio">
+      I focus on managing <strong>end-to-end content production workflows</strong> that directly support inbound marketing and pipeline development. My experience covers full-funnel asset creation — including collaborating with internal <strong>Subject Matter Experts (SMEs)</strong> for long-form resources, scripting multi-format material, and structuring campaigns to optimise for modern SEO and search intent. I utilise practical <strong>AI-assisted tools (Claude, ChatGPT)</strong> to optimise production efficiency while ensuring absolute brand consistency and alignment with core target personas.
+    </p>
+    <div class="tag-row">
+      <span class="tag key">B2B SaaS Content</span>
+      <span class="tag key">SEO / AEO Optimisation</span>
+      <span class="tag key">Demand Gen Nurtures</span>
+      <span class="tag">Inbound Marketing</span>
+      <span class="tag">SME Interviewing</span>
+      <span class="tag">Thought Leadership</span>
+      <span class="tag">AI Writing Workflows</span>
+      <span class="tag">Content Operations</span>
+    </div>
+  </header>
+
+  <!-- EXHIBIT A -->
+  <section class="section">
+    <div class="section-eyebrow">Exhibit A</div>
+    <div class="section-title">Selected Work &amp; Strategic Value</div>
+
+    <article class="article">
+      <div class="proof-stamp">Proof: SME Interviewing</div>
+      <div class="article-top">
+        <div class="article-title">Abstract Artist Erin Sandhu on Navigating the World Through Her Creative Expression</div>
+        <a class="article-read" href="https://www.5xfest.com/5xpress/abstract-artist-erin-sandhu-on-navigating-the-world-through-her-creative-expression" target="_blank">Read ↗</a>
+      </div>
+      <div class="article-pub">5X Press · Jan 2021</div>
+      <div class="article-skill-label">What this proves for CodeSignal</div>
+      <p class="article-why">CodeSignal needs someone who can <strong>interview internal SMEs and turn their specialised knowledge into content that's accurate, compelling, and accessible</strong>. This is exactly that — I sat with a creator, extracted her expertise through careful questioning, and shaped it into a narrative that earns trust. The same muscle powers great customer stories, executive bylines, and product explainers.</p>
+    </article>
+
+    <article class="article">
+      <div class="proof-stamp">Proof: Persona-Driven Storytelling</div>
+      <div class="article-top">
+        <div class="article-title">Denied &amp; Approved: Anik Khan's Double EP and the Story of Life as an Artist and Immigrant</div>
+        <a class="article-read" href="https://www.5xfest.com/5xpress/denied-approved-anik-khans-double-ep-tells-the-story-of-his-life-as-an-artist-and-immigrant-in-the-united-states" target="_blank">Read ↗</a>
+      </div>
+      <div class="article-pub">5X Press · Sept 2021</div>
+      <div class="article-skill-label">What this proves for CodeSignal</div>
+      <p class="article-why">This proves I can write <strong>deep, high-empathy stories that connect with complex, diverse audiences</strong> — without losing clarity or pace. CodeSignal's platform serves global hiring teams and candidates navigating genuinely human stakes. Content that builds real brand affinity requires this kind of intelligence. This piece is evidence I have it.</p>
+    </article>
+
+    <article class="article">
+      <div class="proof-stamp">Proof: Thought Leadership &amp; Organic Reach</div>
+      <div class="article-top">
+        <div class="article-title">Let's Talk About the Unpaid Labour of South Asian Mothers This Women's Day</div>
+        <a class="article-read" href="https://www.5xfest.com/5xpress/lets-talk-about-the-unpaid-labour-of-south-asian-mothers-this-womens-day" target="_blank">Read ↗</a>
+      </div>
+      <div class="article-pub">5X Press · Mar 2021</div>
+      <div class="article-skill-label">What this proves for CodeSignal</div>
+      <p class="article-why">This is a textbook <strong>calendar-moment thought leadership play engineered for organic traffic</strong> — I took Women's Day, built a culturally grounded, emotionally resonant POV around it, and produced a piece designed to be shared, discussed, and linked to. No paid spend. Pure inbound. CodeSignal needs exactly this: content that pulls qualified readers in without a hard sell.</p>
+    </article>
+  </section>
+
+  <!-- EXHIBIT B -->
+  <section class="section">
+    <div class="section-eyebrow">Exhibit B</div>
+    <div class="section-title">Channels Managed &amp; Campaign Work</div>
+    <div class="social-grid">
+      <div class="social-cell">
+        <div class="sc-platform">Instagram — Arts &amp; Culture</div>
+        <div class="sc-handle">@5xfest</div>
+        <p class="sc-desc">Content strategy, copywriting, and community management for a South Asian arts festival — across events, campaigns, and launches.</p>
+        <a class="sc-link" href="https://www.instagram.com/5xfest" target="_blank">View Profile ↗</a>
+      </div>
+      <div class="social-cell">
+        <div class="sc-platform">Instagram — Student Union</div>
+        <div class="sc-handle">@isf_sfu</div>
+        <p class="sc-desc">Built audience through consistent visual storytelling and event-driven content for SFU's Indian Students Federation.</p>
+        <a class="sc-link" href="https://www.instagram.com/isf_sfu" target="_blank">View Profile ↗</a>
+      </div>
+      <div class="social-cell">
+        <div class="sc-platform">Instagram — Communications</div>
+        <div class="sc-handle">@cmnsu</div>
+        <p class="sc-desc">Campaigns, announcements, and thought leadership content for a university communications student union.</p>
+        <a class="sc-link" href="https://www.instagram.com/cmnsu" target="_blank">View Profile ↗</a>
+      </div>
+      <div class="social-cell">
+        <div class="sc-platform">Campaign Work Samples</div>
+        <div class="sc-handle">Design &amp; Copy</div>
+        <p class="sc-desc">Visual assets, captions, and campaign copy demonstrating brand voice, creative direction, and platform strategy in practice.</p>
+        <a class="sc-link" href="https://canva.link/fb226tnk92fta9c" target="_blank">View Canva Deck ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT C -->
+  <section class="section">
+    <div class="section-eyebrow">Exhibit C</div>
+    <div class="section-title">Core Capabilities &amp; Competencies</div>
+    <div class="skills-list">
+      <div class="skill-row">
+        <div class="skill-name">Cross-Format Writing</div>
+        <p class="skill-desc">Blog posts, email nurtures, case studies, social copy — written across formats for B2B audiences, always <strong>readable, SEO-considered, and on-brand</strong>.</p>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">SME Collaboration</div>
+        <p class="skill-desc">I interview internal experts, earn their trust, and <strong>translate complex knowledge into content</strong> that's accurate and accessible to a non-expert audience.</p>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Content Operations</div>
+        <p class="skill-desc">Full editorial workflow management — <strong>content calendars, review cycles, tracking spreadsheets</strong>, and cross-functional coordination that keeps publishing cadence consistent.</p>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">AI Writing Workflows</div>
+        <p class="skill-desc">I use Claude and ChatGPT to <strong>accelerate ideation, first drafts, and content scaling</strong> — increasing output speed without sacrificing quality, voice, or strategic intent.</p>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">SEO &amp; Inbound</div>
+        <p class="skill-desc">I write with search intent in mind — <strong>structuring content to rank, attract qualified traffic</strong>, and support inbound marketing goals across the full funnel.</p>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Cultural Intelligence</div>
+        <p class="skill-desc">I write with deep awareness of <strong>who I'm writing for and why it matters to them</strong> — a perspective most B2B writers don't have, and the reason content connects rather than just informs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-left">
+      <div class="cta-overline">Open to Opportunities</div>
+      <div class="cta-headline">Let's talk about what I'd build at CodeSignal.</div>
+      <div class="cta-sub">Content Marketing Manager — Remote (US)</div>
+    </div>
+    <a class="cta-btn" href="mailto:roshnirakshit204@gmail.com">Get in Touch</a>
+  </div>
+
+</div>
+</body>
+</html>
